@@ -59,7 +59,7 @@ const FOOT = `
     <div><h4>Policies</h4><a href="https://peachylivingco.com/policies/privacy-policy" target="_blank" rel="noopener">Privacy policy</a><a href="https://peachylivingco.com/policies/refund-policy" target="_blank" rel="noopener">Refund policy</a><a href="https://peachylivingco.com/policies/terms-of-service" target="_blank" rel="noopener">Terms of service</a><a href="https://peachylivingco.com/policies/shipping-policy" target="_blank" rel="noopener">Shipping policy</a></div>
   </div>
   <div class="pay"><span>American Express</span><span>Apple Pay</span><span>Diners Club</span><span>Discover</span><span>Google Pay</span><span>Klarna</span><span>Maestro</span><span>Mastercard</span><span>PayPal</span><span>Shop Pay</span><span>UnionPay</span><span>Visa</span></div>
-  <div class="copy">© 2026 Peachy Living Co</div>
+  <div class="copy">© 2026 Peachy Living Co</div>${typeof SAMPLE !== 'undefined' && SAMPLE ? '<div class="copy">Design preview. Ratings and reviews shown are sample content.</div>' : ''}
 </div></footer>
 <div class="toast" id="toast"></div>`;
 
