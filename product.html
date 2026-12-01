@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animal / deer mesh maxi dress | Peachy Living Co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pdp-page">
+<div id="site-header"></div>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / <a href="collection.html?c=dresses">Dresses &amp; Jumpsuits</a> / Animal / deer mesh maxi dress</div>
+
+    <div class="pdp">
+      <div class="gal">
+        <div class="thumbs" id="thumbs">
+          <button class="on" data-k="1"><img src="assets/p21-1.jpg" alt="View 1"></button>
+          <button data-k="2"><img src="assets/p21-2.jpg" alt="View 2"></button>
+          <button data-k="3"><img src="assets/p21-3.jpg" alt="View 3"></button>
+        </div>
+        <div class="big"><img id="bigimg" src="assets/p21-1.jpg" alt="Animal / deer mesh maxi dress"></div>
+      </div>
+
+      <div class="buy">
+        <div class="ct">Dresses &amp; Jumpsuits</div>
+        <h1>Animal / deer mesh maxi dress</h1>
+        <div class="price">£50.00</div>
+        <div class="rt"><span class="stars">★★★★★</span><span>Store rated 5.00 from 30 verified reviews</span></div>
+
+        <p class="desc">Make a statement with this animal print mesh maxi dress. The ruched front detail flatters your silhouette whilst the luxe mesh fabric adds contemporary edge. Style with heels for evening or trainers for weekend ease, versatile enough to wear season after season.</p>
+
+        <div class="lab"><span>Size</span><a href="#details">Size and fit</a></div>
+        <div class="sizes" id="sizes"><button data-s="8">8</button><button data-s="10">10</button></div>
+        <div class="hint" id="hint">Please choose a size to continue.</div>
+
+        <div class="row">
+          <div class="qty"><button id="minus" aria-label="Decrease">−</button><span id="q">1</span><button id="plus" aria-label="Increase">+</button></div>
+          <button class="btn btn-p" id="add">Add to bag · £50.00</button>
+        </div>
+
+        <div class="pick"><span>🍑</span><div><b>Need it quickly? Choose Peachy Pickup</b>Free click &amp; collect at checkout for customers local to Shrewsbury.</div></div>
+
+        <div class="assure">
+          <div><b>Free UK delivery</b>on orders over £70</div>
+          <div><b>3 to 5 days</b>estimated delivery</div>
+          <div><b>28-day returns</b>shop with confidence</div>
+        </div>
+
+        <div class="acc" id="details">
+          <details open><summary>Details</summary><p>An animal print mesh maxi dress with a ruched front that shapes the silhouette. The mesh fabric gives it a contemporary look, and it is designed to be worn across seasons.</p></details>
+          <details><summary>Delivery and Peachy Pickup</summary><ul><li>Estimated delivery: 3 to 5 working days.</li><li>UK delivery is £4.99 on smaller orders and free over £70.</li><li>Local to Shrewsbury? Choose Peachy Pickup at checkout for free click &amp; collect.</li></ul></details>
+          <details><summary>Returns</summary><p>You have 28 days to return your order. Full details are in our <a href="https://peachylivingco.com/policies/refund-policy" target="_blank" rel="noopener" style="color:var(--terra);border-bottom:1px solid">refund policy</a>.</p></details>
+        </div>
+
+        <div class="paylist"><span>Apple Pay</span><span>Google Pay</span><span>Shop Pay</span><span>PayPal</span><span>Klarna</span><span>Visa</span><span>Mastercard</span><span>American Express</span></div>
+      </div>
+    </div>
+
+    <div class="sh" style="margin-top:20px"><div><h2>You may also like</h2></div><a class="link" href="collection.html">View all</a></div>
+    <div class="grid" id="rel"></div>
+  </div>
+</main>
+
+<div class="sticky" id="sticky"><div><b>Animal / deer mesh maxi dress</b><span>£50.00</span></div><button class="btn btn-p" id="add2">Add to bag</button></div>
+
+<div id="site-footer" style="margin-top:70px"></div>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+  let size = null, qty = 1;
+  const big = document.getElementById('bigimg');
+  document.querySelectorAll('#thumbs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#thumbs button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    big.src = img(21, b.dataset.k);
+  });
+  document.querySelectorAll('#sizes button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#sizes button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); size = b.dataset.s;
+    document.getElementById('sizes').classList.remove('err');
+    document.getElementById('hint').style.display = 'none';
+  });
+  const setQ = n => { qty = Math.max(1, n); document.getElementById('q').textContent = qty;
+    document.getElementById('add').textContent = 'Add to bag · £' + (50 * qty).toFixed(2); };
+  document.getElementById('minus').onclick = () => setQ(qty - 1);
+  document.getElementById('plus').onclick = () => setQ(qty + 1);
+  function add() {
+    if (!size) {
+      document.getElementById('sizes').classList.add('err');
+      document.getElementById('hint').style.display = 'block';
+      document.getElementById('sizes').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    addToBag(qty, 'Added to your bag: size ' + size);
+  }
+  document.getElementById('add').onclick = add;
+  document.getElementById('add2').onclick = add;
+
+  /* sticky add-to-bag bar on mobile once the main button scrolls out of view */
+  new IntersectionObserver(([e]) => document.getElementById('sticky').classList.toggle('show', !e.isIntersecting))
+    .observe(document.getElementById('add'));
+
+  document.getElementById('rel').innerHTML = [37, 52, 31, 11].map(id => card(byId(id))).join('');
+</script>
+</body>
+</html>

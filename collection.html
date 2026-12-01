@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop all | Peachy Living Co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / <span id="crumb">All products</span></div>
+    <div class="chead">
+      <h1 id="title">All products</h1>
+      <p>Thoughtfully chosen pieces for you, your home and everyday living.</p>
+    </div>
+  </div>
+
+  <div class="toolbar"><div class="wrap">
+    <div class="chips" id="chips"></div>
+    <div class="tools">
+      <span class="cnt" id="cnt"></span>
+      <select id="sort" aria-label="Sort by">
+        <option value="feat">Featured</option>
+        <option value="az">Alphabetically, A to Z</option>
+        <option value="za">Alphabetically, Z to A</option>
+        <option value="lo">Price, low to high</option>
+        <option value="hi">Price, high to low</option>
+      </select>
+    </div>
+  </div></div>
+
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">Nothing here yet. Try another category.</div>
+    <div class="more">
+      <p>Showing a selection of our 94 items</p>
+      <a class="btn btn-g" href="https://peachylivingco.com/collections/all" target="_blank" rel="noopener">View all 94 items</a>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer" style="margin-top:70px"></div>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  let cur = params.get('c') && CATS[params.get('c')] ? params.get('c') : 'all';
+  let sort = 'feat';
+
+  function renderChips() {
+    const keys = ['all', ...Object.keys(CATS)];
+    document.getElementById('chips').innerHTML = keys.map(k =>
+      `<button class="chip ${k === cur ? 'on' : ''}" data-k="${k}">${k === 'all' ? 'All' : CATS[k]}</button>`).join('');
+    document.querySelectorAll('.chip').forEach(b => b.onclick = () => { cur = b.dataset.k; render(); });
+  }
+
+  function render() {
+    let list = PRODUCTS.filter(p => cur === 'all' || p.c === cur);
+    if (sort === 'az') list.sort((a, b) => a.t.localeCompare(b.t));
+    if (sort === 'za') list.sort((a, b) => b.t.localeCompare(a.t));
+    if (sort === 'lo') list.sort((a, b) => a.p - b.p);
+    if (sort === 'hi') list.sort((a, b) => b.p - a.p);
+    const name = cur === 'all' ? 'All products' : CATS[cur];
+    document.getElementById('title').textContent = name;
+    document.getElementById('crumb').textContent = name;
+    document.getElementById('cnt').textContent = list.length + (list.length === 1 ? ' item' : ' items');
+    document.getElementById('grid').innerHTML = list.map(p => card(p, cur === 'all')).join('');
+    document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+    renderChips();
+  }
+  document.getElementById('sort').onchange = e => { sort = e.target.value; render(); };
+  render();
+</script>
+</body>
+</html>
