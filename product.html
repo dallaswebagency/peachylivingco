@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body class="pdp-page">
 <div id="site-header"></div>
@@ -87,8 +87,8 @@
 <div class="sticky" id="sticky"><div><b>Animal / deer mesh maxi dress</b><span>£50.00</span></div><button class="btn btn-p" id="add2">Add to bag</button></div>
 
 <div id="site-footer" style="margin-top:70px"></div>
-<script src="js/products.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/products.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 <script>
   let size = null, qty = 1;
   const big = document.getElementById('bigimg');
@@ -165,6 +165,7 @@
     renderRatings(); addToBag(0, 'Thank you for your review');
     document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' });
   });
+  document.querySelector('#reviews .sh p').textContent = SAMPLE ? 'Sample reviews for design preview. Share what you think of this piece.' : 'Share what you think of this piece.';
   renderRatings();
 
   document.getElementById('rel').innerHTML = [37, 52, 31, 11].map(id => card(byId(id))).join('');
