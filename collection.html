@@ -58,6 +58,8 @@
     document.getElementById('chips').innerHTML = keys.map(k =>
       `<button class="chip ${k === cur ? 'on' : ''}" data-k="${k}">${k === 'all' ? 'All' : CATS[k]}</button>`).join('');
     document.querySelectorAll('.chip').forEach(b => b.onclick = () => { cur = b.dataset.k; render(); });
+    const on = document.querySelector('.chip.on'), box = document.getElementById('chips');
+    if (on) box.scrollLeft = on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
   }
 
   function render() {
