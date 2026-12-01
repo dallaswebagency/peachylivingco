@@ -30,7 +30,8 @@
         <div class="ct">Dresses &amp; Jumpsuits</div>
         <h1>Animal / deer mesh maxi dress</h1>
         <div class="price">£50.00</div>
-        <div class="rt"><span class="stars">★★★★★</span><span>Store rated 5.00 from 30 verified reviews</span></div>
+        <a class="rt" href="#reviews" id="rt"></a>
+        <div class="store">Store rating: 5.00 from 30 verified reviews</div>
 
         <p class="desc">Make a statement with this animal print mesh maxi dress. The ruched front detail flatters your silhouette whilst the luxe mesh fabric adds contemporary edge. Style with heels for evening or trainers for weekend ease, versatile enough to wear season after season.</p>
 
@@ -60,6 +61,23 @@
         <div class="paylist"><span>Apple Pay</span><span>Google Pay</span><span>Shop Pay</span><span>PayPal</span><span>Klarna</span><span>Visa</span><span>Mastercard</span><span>American Express</span></div>
       </div>
     </div>
+
+    <section class="revs" id="reviews">
+      <div class="sh"><div><h2>Customer reviews</h2><p>Share what you think of this piece.</p></div><button class="btn btn-g" id="wr">Write a review</button></div>
+      <div class="rv-grid">
+        <div class="rv-sum" id="rvsum"></div>
+        <div class="rv-list" id="rvlist"></div>
+      </div>
+      <form class="rvform" id="rvform" hidden novalidate>
+        <h3>Write a review</h3>
+        <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Your rating</div>
+          <div class="pick-stars" id="pstars"><button type="button" data-v="1" aria-label="1 star">\u2605</button><button type="button" data-v="2" aria-label="2 stars">\u2605</button><button type="button" data-v="3" aria-label="3 stars">\u2605</button><button type="button" data-v="4" aria-label="4 stars">\u2605</button><button type="button" data-v="5" aria-label="5 stars">\u2605</button></div>
+          <div class="err" id="rerr">Please choose a star rating.</div></div>
+        <div class="row2"><label>Name<input id="rname" maxlength="40" placeholder="Your name"></label><label>Review title<input id="rtitle" maxlength="70" placeholder="Sum it up"></label></div>
+        <label>Your review<textarea id="rtext" maxlength="800" placeholder="What did you like? How does it fit and feel?"></textarea></label>
+        <div><button class="btn btn-p" type="submit">Submit review</button></div>
+      </form>
+    </section>
 
     <div class="sh" style="margin-top:20px"><div><h2>You may also like</h2></div><a class="link" href="collection.html">View all</a></div>
     <div class="grid" id="rel"></div>
@@ -104,6 +122,50 @@
   /* sticky add-to-bag bar on mobile once the main button scrolls out of view */
   new IntersectionObserver(([e]) => document.getElementById('sticky').classList.toggle('show', !e.isIntersecting))
     .observe(document.getElementById('add'));
+
+  /* ---- ratings and reviews (product 21) ---- */
+  const PID = 21;
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function renderRatings() {
+    const r = revs(PID), s = stat(PID);
+    document.getElementById('rt').innerHTML = s.n
+      ? starsHtml(s.avg) + `<span>${s.avg.toFixed(1)} out of 5</span><span>(${s.n} ${s.n === 1 ? 'review' : 'reviews'})</span>`
+      : starsHtml(0) + '<span>No reviews yet</span><span>Write a review</span>';
+    const dist = [5, 4, 3, 2, 1].map(k => ({ k, c: r.filter(x => x.s === k).length }));
+    document.getElementById('rvsum').innerHTML = s.n
+      ? `<div class="big-n">${s.avg.toFixed(1)}</div>${starsHtml(s.avg)}<p>Based on ${s.n} ${s.n === 1 ? 'review' : 'reviews'}</p>
+         <div class="bars">${dist.map(d => `<div><span>${d.k} \u2605</span><i><u style="width:${(d.c / s.n * 100).toFixed(0)}%"></u></i><span>${d.c}</span></div>`).join('')}</div>`
+      : `<div class="big-n">\u2013</div>${starsHtml(0)}<p>No reviews yet</p>`;
+    document.getElementById('rvlist').innerHTML = s.n
+      ? r.slice().reverse().map(x => `<div class="rv"><div class="top">${starsHtml(x.s)}<small>${esc(x.d)}</small></div>${x.t ? `<h4>${esc(x.t)}</h4>` : ''}${x.x ? `<p>${esc(x.x)}</p>` : ''}<small>${esc(x.n || 'Anonymous')}</small></div>`).join('')
+      : '<div class="rv-empty"><b>Be the first to review this dress.</b><br>Your rating helps other shoppers choose.</div>';
+  }
+  let pick = 0;
+  document.getElementById('wr').onclick = () => {
+    const f = document.getElementById('rvform'); f.hidden = !f.hidden;
+    if (!f.hidden) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  document.getElementById('rt').addEventListener('click', e => {
+    if (!revs(PID).length) { e.preventDefault(); document.getElementById('rvform').hidden = false; document.getElementById('rvform').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
+  document.querySelectorAll('#pstars button').forEach(b => b.onclick = () => {
+    pick = +b.dataset.v;
+    document.querySelectorAll('#pstars button').forEach(x => x.classList.toggle('on', +x.dataset.v <= pick));
+    document.getElementById('rerr').style.display = 'none';
+  });
+  document.getElementById('rvform').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!pick) { document.getElementById('rerr').style.display = 'block'; return; }
+    const all = loadRev(); (all[PID] = all[PID] || []).push({
+      s: pick, n: document.getElementById('rname').value.trim(), t: document.getElementById('rtitle').value.trim(),
+      x: document.getElementById('rtext').value.trim(), d: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    });
+    saveRev(all);
+    e.target.reset(); pick = 0; document.querySelectorAll('#pstars button').forEach(x => x.classList.remove('on')); e.target.hidden = true;
+    renderRatings(); addToBag(0, 'Thank you for your review');
+    document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' });
+  });
+  renderRatings();
 
   document.getElementById('rel').innerHTML = [37, 52, 31, 11].map(id => card(byId(id))).join('');
 </script>

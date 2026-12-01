@@ -47,10 +47,27 @@ const byId = id => PRODUCTS.find(x => x.id === id);
 const img = (id, k) => `assets/p${id}-${k || 1}.jpg`;
 const money = n => '£' + (Number.isInteger(n) ? n + '.00' : n.toFixed(2));
 
+/* Ratings: reviews are stored per product in the browser (demo). Real data would come from the store's review app. */
+const RK = 'plc_reviews_v1';
+const loadRev = () => { try { return JSON.parse(localStorage.getItem(RK) || '{}'); } catch (e) { return {}; } };
+const saveRev = o => { try { localStorage.setItem(RK, JSON.stringify(o)); } catch (e) {} };
+const revs = id => loadRev()[id] || [];
+function stat(id) {
+  const r = revs(id), n = r.length;
+  return { n, avg: n ? r.reduce((a, x) => a + x.s, 0) / n : 0 };
+}
+const starsHtml = avg => `<span class="sr" aria-hidden="true">\u2605\u2605\u2605\u2605\u2605<b style="width:${(avg / 5 * 100).toFixed(0)}%">\u2605\u2605\u2605\u2605\u2605</b></span>`;
+function ratingLine(id) {
+  const s = stat(id);
+  return s.n
+    ? `<div class="rl" title="${s.avg.toFixed(1)} out of 5">${starsHtml(s.avg)}<span>${s.avg.toFixed(1)} (${s.n})</span></div>`
+    : `<div class="rl none">${starsHtml(0)}<span>No reviews yet</span></div>`;
+}
+
 function card(p, showCat) {
   const second = p.n > 1 ? `<img class="b" src="${img(p.id, 2)}" alt="" loading="lazy">` : '';
   return `<a class="card" href="product.html" data-id="${p.id}">
     <div class="ph"><img class="a" src="${img(p.id, 1)}" alt="${p.t}" loading="lazy">${second}<span class="pill">View product</span></div>
     ${showCat ? `<div class="ct">${CATS[p.c]}</div>` : ''}
-    <h3>${p.t}</h3><div class="pr">${money(p.p)}</div></a>`;
+    <h3>${p.t}</h3>${ratingLine(p.id)}<div class="pr">${money(p.p)}</div></a>`;
 }

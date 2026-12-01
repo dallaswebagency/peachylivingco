@@ -31,6 +31,7 @@
         <option value="za">Alphabetically, Z to A</option>
         <option value="lo">Price, low to high</option>
         <option value="hi">Price, high to low</option>
+        <option value="rate">Customer rating</option>
       </select>
     </div>
   </div></div>
@@ -68,6 +69,7 @@
     if (sort === 'za') list.sort((a, b) => b.t.localeCompare(a.t));
     if (sort === 'lo') list.sort((a, b) => a.p - b.p);
     if (sort === 'hi') list.sort((a, b) => b.p - a.p);
+    if (sort === 'rate') list.sort((a, b) => { const x = stat(a.id), y = stat(b.id); return (y.avg - x.avg) || (y.n - x.n); });
     const name = cur === 'all' ? 'All products' : CATS[cur];
     document.getElementById('title').textContent = name;
     document.getElementById('crumb').textContent = name;
